@@ -26,7 +26,10 @@ export function createSearch({ fetchImpl = fetch, limit = rateLimiter({ max: 15,
       if (source === "hn") {
         const leads = (await hiringPosts(fetchImpl))
           .map((p) => rankPost(p, { query, profile, days })).filter(Boolean)
-          .sort((a, b) => b.score - a.score || b.postedAt - a.postedAt).slice(0, 25);
+          .sort((a, b) => b.score - a.score || b.postedAt - a.postedAt)
+          // companies repost every month: keep one listing per author
+          .filter((l, i, all) => all.findIndex((o) => o.handle === l.handle) === i)
+          .slice(0, 25);
         return send(res, 200, { leads, rejected: 0, costUsd: 0 });
       }
 
