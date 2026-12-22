@@ -97,3 +97,8 @@ dialog::backdrop { background: rgb(91 112 131 / .4); backdrop-filter: blur(4px);
 @media (max-width: 700px) { body[data-view="pipeline"] .shell { display: block; } .icon { display: none; } .brand { display: none; } }
 @media (prefers-reduced-motion: reduce) { .scan i { animation: none; } }
 .lead .avatar { display: none; }
+
+input.key { width: 100%; flex: 1; min-width: 0; margin-bottom: 12px; }
+.row input.key { margin: 0; }
+.help { margin-top: 12px; }
+input[type=file] { border: 0; padding: 0; max-width: 100%; }

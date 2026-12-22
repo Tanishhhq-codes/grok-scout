@@ -1,45 +1,41 @@
 # Grok Scout
 
-Finds founders hiring on X, checks that the links hold up, drafts a reply, and tracks what comes back.
+Find founder hiring posts, draft a reply and track what comes back. Free, no sign-up.
 
-Grok's `x_search` does the searching. This app does the parts a prompt can't.
+**Live:** https://grok-scout.vercel.app
 
 ![Grok Scout](docs/screenshot.png)
 
-## What it does
-- **Link verification.** X post IDs encode their creation time, so stale, future-dated or malformed links are rejected without trusting the model. Posts missing from Grok's citations are flagged.
-- **Dedupe and history.** SQLite keyed by post ID.
-- **Pipeline board.** Drag leads from saved to replied, responded and call.
-- **Feedback ranking.** Ratings adjust an author's rank and become examples in the next prompt.
-- **Cost control.** Per-run cost from the API's usage data, plus a daily budget.
-- **Daily searches** with an optional Discord or Slack digest.
-- **Security.** Password for hosted use, localhost-only without one, CSP, no `innerHTML`, CSV formula escaping.
+## Sources
+| Mode | Cost | How |
+|---|---|---|
+| Hacker News | Free | Monthly "Who is hiring" threads, ranked by transparent keyword scoring |
+| X search | Free | Builds a search to open on X; paste good posts to track them |
+| Grok AI | Your xAI key | Live `x_search` with link verification |
 
-Zero npm dependencies. Node 22.13 or newer.
+## Engineering notes
+- **Stateless API** on serverless functions; user data stays in the browser, with backup and restore.
+- **Bring your own key.** Held in the tab's session storage, forwarded per request, never stored or logged. Upstream error bodies are not echoed.
+- **Link verification.** X post IDs encode creation time, so stale or malformed links are rejected without trusting the model.
+- **Safety.** CSP, no `innerHTML`, validated input and backups, CSV formula escaping, per-IP rate limit.
+- **No npm dependencies.** Tests with `node:test`, run in CI.
 
 ```
-browser → lib/app.js → lib/scout.js → lib/grok.js → xAI Responses API
-                            ↓
-                  lib/verify.js → lib/db.js (SQLite)
+browser (public/) → api/search.js → lib/hn.js + lib/rank.js   → Hacker News
+      ↓                           └ lib/grok.js + lib/verify.js → xAI
+ localStorage
 ```
 
 ## Run
 ```bash
-npm start                # demo mode: homepage at /, app at /app
-cp .env.example .env     # add XAI_API_KEY for live search
-npm start
+npm start     # http://localhost:3000, Node 22.13+
 npm test
 ```
 
-## Deploy
-**Vercel (public demo).** Import the repo and deploy, no settings needed. `api/index.js` always runs demo mode, gives each visitor a private in-memory database, and resets when the function restarts.
-
-**Live use.** Needs a persistent disk, so use Railway, Render or Fly with the Dockerfile and a volume at `/data`. Serverless hosts would lose the database. Set `XAI_API_KEY` and `APP_PASSWORD`, and use HTTPS. For a public portfolio demo, deploy a second instance with no key (visitors share its sample data).
-
 ## Limits
-- Single user.
-- A valid-looking, recent link can still be wrong. Open the post before replying.
-- Replies are sent by you, on X. Nothing is auto-posted.
-- The daily budget is checked before a run, so one run can overshoot it.
+- Data does not sync between devices (no accounts yet).
+- The rate limit is per server instance, so it is best effort.
+- HN posts are mostly experienced roles; intern matches are fewer.
+- Grok mode is tested against a mocked API.
 
 Built by [Tanishiq Jaiswal](https://tanishhq.tech)

@@ -1,5 +1,12 @@
 {
   "framework": null,
-  "functions": { "api/index.js": { "includeFiles": "web/**" } },
-  "rewrites": [{ "source": "/(.*)", "destination": "/api/index" }]
+  "cleanUrls": true,
+  "headers": [{
+    "source": "/(.*)",
+    "headers": [
+      { "key": "Content-Security-Policy", "value": "default-src 'self'; frame-ancestors 'none'; base-uri 'none'" },
+      { "key": "X-Content-Type-Options", "value": "nosniff" },
+      { "key": "Referrer-Policy", "value": "no-referrer" }
+    ]
+  }]
 }
