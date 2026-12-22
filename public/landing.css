@@ -48,3 +48,10 @@ footer { padding-block: 96px 32px; font-size: 14px; color: var(--dim); }
   .top nav a:not(.btn) { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+.roles { list-style: none; padding: 0; margin-top: 20px; border-top: 1px solid var(--line); }
+.roles a { display: flex; justify-content: space-between; gap: 16px; padding: 16px 4px; border-bottom: 1px solid var(--line); text-decoration: none; }
+.roles a:hover { background: var(--raise); }
+.roles b { display: block; font-weight: 500; }
+.roles span { color: var(--dim); font-size: 14px; }
+.roles em { font-style: normal; color: var(--green); font-size: 14px; white-space: nowrap; }

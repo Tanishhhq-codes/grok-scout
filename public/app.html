@@ -2,26 +2,19 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#000000">
   <title>Grok Scout</title>
-  <meta name="description" content="Find founders hiring on X, draft replies and track what comes back.">
+  <meta name="description" content="Search live startup and tech roles, draft your message and track every application.">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/manifest.webmanifest">
   <link rel="stylesheet" href="/style.css">
 </head>
 <body>
   <div class="shell">
-    <nav aria-label="Main">
-      <a class="brand" href="/">Grok Scout</a>
-      <a href="#scout">Scout</a>
-      <a href="#pipeline">Pipeline</a>
-      <a href="#stats">Stats</a>
-      <a href="#profile">Profile</a>
-    </nav>
-    <main>
-      <header><h1 id="title">Scout</h1></header>
-      <div id="view"></div>
-    </main>
-    <aside id="rail" aria-label="Your funnel"></aside>
+    <header class="side"><a class="brand" href="/" aria-label="Grok Scout home"><img src="/icon.svg" alt="" width="28" height="28"><span>Grok Scout</span></a><nav id="nav" aria-label="Main"></nav></header>
+    <main id="view"><noscript><p class="page">Grok Scout needs JavaScript to run.</p></noscript></main>
   </div>
   <p id="toast" role="status"></p>
   <script src="/app.js" type="module"></script>

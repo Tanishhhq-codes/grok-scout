@@ -4,31 +4,44 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
-  <title>Grok Scout: find founders hiring on X</title>
-  <meta name="description" content="Find founder hiring posts for free, draft your reply and track what comes back.">
+  <title>Grok Scout: live startup and tech roles, straight from the source</title>
+  <meta name="description" content="Search live roles from company job boards, Hacker News and remote job feeds. Free, no sign-up, with an application tracker.">
+  <meta property="og:title" content="Grok Scout">
+  <meta property="og:description" content="Live roles straight from the source, with an application tracker. Free, no sign-up.">
+  <meta property="og:image" content="https://grok-scout.vercel.app/og.png">
+  <meta property="og:url" content="https://grok-scout.vercel.app/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://grok-scout.vercel.app/">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/landing.css">
 </head>
 <body>
   <header class="top">
     <a class="brand" href="/">Grok Scout</a>
-    <nav><a href="#how">How it works</a><a href="#check">Check a post</a><a class="btn solid" href="/app">Open the app</a></nav>
+    <nav><a href="#live">Live roles</a><a href="#how">How it works</a><a href="#check">Check a post</a><a class="btn solid" href="/app">Open the app</a></nav>
   </header>
   <main>
     <section class="hero">
       <canvas id="field" aria-hidden="true"></canvas>
       <div class="hero-copy">
-        <h1>Founders post before job boards do.</h1>
-        <p>Grok Scout finds people hiring right now, drafts your reply, and keeps track of who answered. Free, with no sign-up.</p>
-        <div class="actions"><a class="btn solid big" href="/app">Start scouting</a><a class="btn big" href="#check">Try the link check</a></div>
+        <h1>Find the role before the crowd does.</h1>
+        <p>Live openings straight from company job boards and founder posts, ranked for you and tracked to the offer. Free, with no sign-up.</p>
+        <div class="actions"><a class="btn solid big" href="/app">Start scouting</a><a class="btn big" href="#live">See live roles</a></div>
       </div>
+    </section>
+
+    <section id="live" class="wrap">
+      <h2>Posted recently, open right now</h2>
+      <p id="count" role="status">Loading live listings…</p>
+      <ul id="roles" class="roles"></ul>
     </section>
 
     <section id="how" class="wrap">
       <h2>From a noisy timeline to a conversation</h2>
       <ol class="steps">
-        <li><h3>Describe the role</h3><p>Type what you want and save a short profile. Search Hacker News, open a ready-made X search, or use Grok with your own key.</p></li>
-        <li><h3>Get ranked leads</h3><p>Posts are scored against what you asked for. Ones you have already seen never come back as new.</p></li>
-        <li><h3>Reply in your own words</h3><p>Edit the draft, send it yourself, then move the lead along as you hear back.</p></li>
+        <li><h3>Describe the role</h3><p>Type a skill or role. Filter for internships, remote work and listings open to India.</p></li>
+        <li><h3>Judge the fit</h3><p>Each role shows what matches your profile, what the listing asks for that you lack, and a link to the original.</p></li>
+        <li><h3>Apply and follow up</h3><p>Track each application. Scout flags the ones that have gone quiet for five days.</p></li>
       </ol>
     </section>
 
@@ -48,10 +61,10 @@
     <section class="wrap">
       <h2>Built to be used every morning</h2>
       <dl class="features">
-        <div class="wide"><dt>A pipeline, not a list</dt><dd>Drag leads from saved to replied, responded and call. Your response rate is worked out from what actually happened.</dd></div>
-        <div><dt>Learns your taste</dt><dd>Rate a lead and the next search and ranking adjust.</dd></div>
-        <div><dt>Free to use</dt><dd>Hacker News and X search cost nothing. Grok is optional and runs on your own key.</dd></div>
-        <div><dt>No account</dt><dd>Open it and search. Back up or delete your data whenever you like.</dd></div>
+        <div class="wide"><dt>A pipeline, not a list</dt><dd>Drag roles from saved to applied, interview and offer. Keep notes, and see your real reply rate.</dd></div>
+        <div><dt>Fast to use</dt><dd>Keyboard shortcuts, a command menu, and it installs like an app.</dd></div>
+        <div><dt>Free to use</dt><dd>Listings and X search cost nothing. Grok search is optional and uses your own key.</dd></div>
+        <div><dt>No account</dt><dd>Your profile stays in your browser. Back it up or delete it whenever you like.</dd></div>
         <div><dt>Your data stays yours</dt><dd>Saved in your browser, CSV export, and nothing posted on your behalf.</dd></div>
       </dl>
     </section>
@@ -61,7 +74,7 @@
       <a class="btn solid big" href="/app">Open Grok Scout</a>
     </section>
   </main>
-  <footer class="wrap">Built by <a href="https://tanishhq.tech" target="_blank" rel="noreferrer">Tanishiq Jaiswal</a>. Independent project, not affiliated with xAI, X or Hacker News.</footer>
+  <footer class="wrap">Built by <a href="https://tanishhq.tech" target="_blank" rel="noreferrer">Tanishiq Jaiswal</a>. Independent project, not affiliated with xAI or X. Listings come from Greenhouse, Ashby and Lever boards, <a href="https://news.ycombinator.com">Hacker News</a>, <a href="https://remotive.com">Remotive</a>, <a href="https://remoteok.com">Remote OK</a> and <a href="https://jobicy.com">Jobicy</a>. <a href="/privacy">Privacy</a>.</footer>
   <script src="/landing.js" type="module"></script>
 </body>
 </html>

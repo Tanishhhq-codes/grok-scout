@@ -63,3 +63,35 @@ document.getElementById("sample").onclick = () => {
   input.value = `https://x.com/example/status/${(BigInt(Date.now() - 7_200_000) - 1288834974657n) << 22n}`;
   decode();
 };
+
+// Real listings, so visitors can see it works before opening the app.
+const list = document.getElementById("roles");
+const count = document.getElementById("count");
+const pool = new Map();
+const node = (tag, text) => Object.assign(document.createElement(tag), { textContent: text });
+
+function show() {
+  const all = [...pool.values()].flat();
+  const early = all.filter((j) => j.level === "early");
+  count.textContent = `${all.length.toLocaleString()} tech listings loaded, ${early.length} for interns and juniors.`;
+  const picks = [], companies = new Set();
+  for (const j of early.filter((j) => j.region !== "elsewhere").sort((a, b) => b.postedAt - a.postedAt)) {
+    if (picks.length < 6 && !companies.has(j.company)) { picks.push(j); companies.add(j.company); }
+  }
+  list.replaceChildren(...picks.map((j) => {
+    const link = Object.assign(document.createElement("a"), { href: j.url, target: "_blank", rel: "noopener" });
+    const main = document.createElement("div");
+    main.append(node("b", j.title), node("span", `${j.company}${j.location ? `, ${j.location}` : ""}. Via ${new URL(j.url).hostname.replace("www.", "")}`));
+    link.append(main, node("em", `${Math.max(1, Math.round((Date.now() - j.postedAt) / 86_400_000))}d ago`));
+    const item = document.createElement("li");
+    item.append(link);
+    return item;
+  }));
+}
+
+Promise.allSettled(["greenhouse", "ashby", "lever", "hn", "jobicy", "remoteok", "remotive"].map(async (source) => {
+  const res = await fetch(`/api/feed?source=${source}`);
+  if (!res.ok) return;
+  pool.set(source, (await res.json()).jobs);
+  show();
+})).then(() => { if (!pool.size) count.textContent = "Listings could not be loaded right now. The app will retry."; });

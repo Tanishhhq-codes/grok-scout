@@ -1,30 +1,33 @@
 # Grok Scout
 
-Find founder hiring posts, draft a reply and track what comes back. Free, no sign-up.
+Live startup and tech roles straight from the source, ranked for you and tracked to the offer. Free, no sign-up.
 
 **Live:** https://grok-scout.vercel.app
 
 ![Grok Scout](docs/screenshot.png)
 
-## Sources
-| Mode | Cost | How |
-|---|---|---|
-| Hacker News | Free | Monthly "Who is hiring" threads, ranked by transparent keyword scoring |
-| X search | Free | Builds a search to open on X; paste good posts to track them |
-| Grok AI | Your xAI key | Live `x_search` with link verification |
+## Features
+- Search several live sources at once, with filters for early career, remote and open to India
+- Match explanation, missing-skill list and an honest message draft for each role
+- Application pipeline with notes, follow-up reminders, CSV export and backups
+- Insights: weekly activity, reply rate, and skills that intern and junior listings mention
+- X search links, post tracking, and optional Grok search with your own key
+- Command menu (Ctrl/⌘ K), shortcuts (`j` `k` `s` `x` `o` `/`), installable
 
-## Engineering notes
-- **Stateless API** on serverless functions; user data stays in the browser, with backup and restore.
-- **Bring your own key.** Held in the tab's session storage, forwarded per request, never stored or logged. Upstream error bodies are not echoed.
-- **Link verification.** X post IDs encode creation time, so stale or malformed links are rejected without trusting the model.
-- **Safety.** CSP, no `innerHTML`, validated input and backups, CSV formula escaping, per-IP rate limit.
-- **No npm dependencies.** Tests with `node:test`, run in CI.
+## Architecture
+```
+Greenhouse / Ashby / Lever ┐
+Hacker News                ├─ lib/sources/* → one Job shape → lib/feed.js → api/feed.js → CDN
+Remotive / Remote OK / Jobicy ┘                (cache, dedupe in flight, stale on error)
+                                                                         ↓
+                              browser: core/ (rank, classify, store) → views/
+```
+- **Personal data never reaches the server.** Feeds are identical for everyone, so the CDN caches them; ranking runs in the browser.
+- **Failure isolation.** Each source loads on its own, and one broken company board is skipped.
+- **Untrusted input.** Every listing is normalised to text and HTTPS links; no `innerHTML`; CSP; CSV formula escaping.
+- No npm dependencies. `node:test` suite, run in CI.
 
-```
-browser (public/) → api/search.js → lib/hn.js + lib/rank.js   → Hacker News
-      ↓                           └ lib/grok.js + lib/verify.js → xAI
- localStorage
-```
+To add a company, add its board slug in `lib/sources/boards.js`.
 
 ## Run
 ```bash
@@ -33,9 +36,10 @@ npm test
 ```
 
 ## Limits
-- Data does not sync between devices (no accounts yet).
-- The rate limit is per server instance, so it is best effort.
-- HN posts are mostly experienced roles; intern matches are fewer.
-- Grok mode is tested against a mocked API.
+- Region and level come from listing text and can be wrong. Check the original listing.
+- Data does not sync between devices.
+- Grok search is tested against a mocked API.
+
+Listings belong to their sources: company job boards, Hacker News, [Remotive](https://remotive.com), [Remote OK](https://remoteok.com) and [Jobicy](https://jobicy.com).
 
 Built by [Tanishiq Jaiswal](https://tanishhq.tech)
