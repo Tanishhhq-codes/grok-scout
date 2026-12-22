@@ -33,7 +33,7 @@ export function terms(input) {
   return [...new Set([...found, ...rest])];
 }
 
-export function score(job, { wanted, mine, now = Date.now() }) {
+export function score(job, { wanted, mine, seniorOk = false, now = Date.now() }) {
   const head = `${job.title} ${job.tags.join(" ")}`;
   const body = `${head} ${job.summary}`;
   const inHead = wanted.filter((t) => has(head, t));
@@ -45,12 +45,14 @@ export function score(job, { wanted, mine, now = Date.now() }) {
   if (wanted.length) n += (30 * hits.length) / wanted.length + (15 * inHead.length) / wanted.length;
   n += Math.min(15, skills.length * 5);
   n += age < 3 ? 10 : age < 10 ? 6 : age < 30 ? 2 : 0;
-  if (job.level === "early") n += 5;
+  if (job.level === "early") n += 12;
+  else if (job.level === "senior" && !seniorOk) n -= 12;
   if (job.region === "india") n += 5;
   return { score: Math.round(Math.min(100, n)), matched: [...new Set([...hits, ...skills])] };
 }
 
 export function search(jobs, { query = "", profile = "", filters = {}, hidden = new Set(), now = Date.now() }) {
+  const seniorOk = /\b(senior|staff|principal|lead|manager)\b/i.test(query);
   const wanted = terms(query);
   const mine = terms(profile).filter((t) => SKILLS.includes(t));
   // typing "intern" or "remote" switches the matching filter on
@@ -64,7 +66,7 @@ export function search(jobs, { query = "", profile = "", filters = {}, hidden = 
     if (filters.open && job.region === "elsewhere") continue;
     if (filters.days && now - job.postedAt > filters.days * 86_400_000) continue;
     if (filters.sources?.length && !filters.sources.includes(job.source)) continue;
-    const s = score(job, { wanted, mine, now });
+    const s = score(job, { wanted, mine, seniorOk, now });
     const key = `${job.company}|${job.title}|${job.location}`.toLowerCase();
     if (s && !seen.has(key) && seen.add(key)) out.push({ ...job, ...s });
   }

@@ -5,7 +5,7 @@ import { search, gaps, draftFor } from "../core/rank.js";
 import { track } from "../core/store.js";
 
 const PAGE = 40;
-export const ui = { query: "", filters: { early: false, remote: false, open: true, days: 120, sources: [], sort: "match" }, selected: null, shown: PAGE };
+export const ui = { query: "", filters: { early: false, remote: false, open: true, days: 120, sources: [], sort: "match" }, selected: null, picked: false, shown: PAGE };
 const previousVisit = state.lastVisit;
 let results = [];
 let listEl, detailEl, statusEl;
@@ -16,7 +16,8 @@ export function recompute() {
   const hidden = new Set([...state.hidden, ...state.tracked.map((t) => t.id)]);
   results = search(feed.jobs, { query: ui.query, profile: state.profile, filters: ui.filters, hidden });
   if (!listEl?.isConnected) return;
-  if (!results.some((j) => j.id === ui.selected)) ui.selected = WIDE() ? results[0]?.id ?? null : null;
+  // follow the top result until the user chooses one, as sources arrive one by one
+  if (!ui.picked || !results.some((j) => j.id === ui.selected)) ui.selected = WIDE() ? results[0]?.id ?? null : null;
   paint();
 }
 
@@ -41,6 +42,7 @@ function row(j) {
 
 export function select(id, open) {
   ui.selected = id;
+  ui.picked = true;
   listEl.querySelectorAll(".row-job").forEach((el) => el.setAttribute("aria-pressed", String(el.dataset.id === id)));
   listEl.querySelector(`[data-id="${CSS.escape(id)}"]`)?.scrollIntoView({ block: "nearest" });
   paintDetail();
@@ -125,7 +127,7 @@ function paint() {
 
 export function discover() {
   let wait;
-  const reset = () => { ui.shown = PAGE; recompute(); listEl.scrollTop = 0; };
+  const reset = () => { ui.shown = PAGE; ui.picked = false; recompute(); listEl.scrollTop = 0; };
   const query = h("input", { type: "search", className: "query", value: ui.query, maxLength: 200, placeholder: "Search roles or skills: react, rust, security, intern", ariaLabel: "Search roles" });
   query.oninput = () => { ui.query = query.value; clearTimeout(wait); wait = setTimeout(reset, 180); };
 

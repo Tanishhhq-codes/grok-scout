@@ -77,6 +77,11 @@ test("ranks, filters and dedupes", () => {
   assert.ok(!terms("google").includes("go"));
 });
 
+test("ranks early-career above senior by default", () => {
+  const jobs = [make({ id: "s", title: "Senior Software Engineer" }), make({ id: "e" })];
+  assert.equal(search(jobs, {})[0].level, "early");
+});
+
 test("drafts never invent skills and gaps are honest", () => {
   assert.doesNotMatch(draftFor(make(), ""), /I work with/);
   assert.match(draftFor(make(), "I use React"), /I work with react/);
