@@ -3,6 +3,6 @@
   "version": "1.0.0",
   "description": "Find founders hiring on X, verify the posts, and track replies to interviews",
   "type": "module",
-  "scripts": { "start": "node server.js", "dev": "node --watch server.js", "test": "node --test" },
+  "scripts": { "start": "node local.js", "dev": "node --watch local.js", "test": "node --test" },
   "engines": { "node": ">=22.13" }
 }

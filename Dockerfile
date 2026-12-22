@@ -4,4 +4,4 @@ COPY . .
 ENV NODE_ENV=production DATA_DIR=/data
 VOLUME /data
 EXPOSE 3000
-CMD ["node", "server.js"]
+CMD ["node", "local.js"]
