@@ -17,5 +17,5 @@ export function region(location) {
   return "elsewhere";
 }
 
-const TECH = /\b(engineer(ing)?|developer|dev|software|programmer|full[- ]?stack|front[- ]?end|back[- ]?end|data|machine learning|ml|ai|security|devops|sre|cloud|infrastructure|platform|web3|blockchain|solana|smart contract|protocol|designer|design|product|research(er)?|qa|mobile|ios|android|game|devrel|developer relations|technical|intern|solutions|support engineer)\b/i;
+const TECH = /\b(engineer(ing)?|developer|dev|software|programmer|full[- ]?stack|front[- ]?end|back[- ]?end|data|machine learning|ml|ai|security|devops|sre|cloud|infrastructure|platform|web3|blockchain|solana|smart contract|protocol|designer|design|product|research(er)?|qa|mobile|ios|android|game|devrel|developer relations|technical|solutions|support engineer)\b/i;
 export const isTech = (title) => TECH.test(title);

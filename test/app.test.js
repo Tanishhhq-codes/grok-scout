@@ -32,6 +32,7 @@ test("normalises listings and rejects unsafe or non-tech ones", () => {
   assert.equal(toText("&lt;p&gt;A &amp; B"), "<p>A & B");
   assert.equal(make({ url: "javascript:alert(1)" }), null);
   assert.equal(make({ title: "Account Executive" }), null);
+  assert.equal(make({ title: "People Operations Intern" }), null);
   assert.equal(make().region, "india");
 });
 
