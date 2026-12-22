@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Grok Scout</title>
+  <meta name="description" content="Find founders hiring on X, draft replies and track what comes back.">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="shell">
+    <nav aria-label="Main">
+      <a class="brand" href="/">Grok Scout</a>
+      <a href="#scout">Scout</a>
+      <a href="#pipeline">Pipeline</a>
+      <a href="#stats">Stats</a>
+      <a href="#profile">Profile</a>
+    </nav>
+    <main>
+      <header><h1 id="title">Scout</h1><span id="mode" class="chip" hidden>Sample data, no API key</span></header>
+      <div id="view"></div>
+    </main>
+    <aside id="rail" aria-label="Your funnel"></aside>
+  </div>
+  <p id="toast" role="status"></p>
+  <script src="/app.js" type="module"></script>
+</body>
+</html>

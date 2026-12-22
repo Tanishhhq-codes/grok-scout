@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Grok Scout: find founders hiring on X</title>
+  <meta name="description" content="Search X for founder hiring posts, check the links, draft your reply and track what comes back.">
+  <link rel="stylesheet" href="/landing.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/">Grok Scout</a>
+    <nav><a href="#how">How it works</a><a href="#check">Check a post</a><a class="btn solid" href="/app">Open the app</a></nav>
+  </header>
+  <main>
+    <section class="hero">
+      <canvas id="field" aria-hidden="true"></canvas>
+      <div class="hero-copy">
+        <h1>Founders post before job boards do.</h1>
+        <p>Grok Scout searches X for people hiring right now, drafts your reply, and keeps track of who answered.</p>
+        <div class="actions"><a class="btn solid big" href="/app">Start scouting</a><a class="btn big" href="#check">Try the link check</a></div>
+      </div>
+    </section>
+
+    <section id="how" class="wrap">
+      <h2>From a noisy timeline to a conversation</h2>
+      <ol class="steps">
+        <li><h3>Describe the role</h3><p>Type what you want and save a short profile. Grok's live X search does the looking.</p></li>
+        <li><h3>Get checked leads</h3><p>Old, malformed and future-dated links are thrown out. Posts you have already seen never come back as new.</p></li>
+        <li><h3>Reply in your own words</h3><p>Edit the draft, send it on X yourself, then move the lead along as you hear back.</p></li>
+      </ol>
+    </section>
+
+    <section id="check" class="wrap split">
+      <div>
+        <h2>Every post carries its own timestamp</h2>
+        <p>The long number in an X link encodes when the post was made. Scout reads it, so a model can't pass off a months-old post as new. Paste any post link to see for yourself. It stays in your browser.</p>
+      </div>
+      <form id="decoder" class="console">
+        <label for="link">X post link</label>
+        <input id="link" type="url" autocomplete="off" spellcheck="false" placeholder="https://x.com/name/status/1234567890123456789">
+        <button type="button" id="sample" class="btn">Use an example</button>
+        <output id="decoded" for="link" aria-live="polite">Waiting for a link.</output>
+      </form>
+    </section>
+
+    <section class="wrap">
+      <h2>Built to be used every morning</h2>
+      <dl class="features">
+        <div class="wide"><dt>A pipeline, not a list</dt><dd>Drag leads from saved to replied, responded and call. Your response rate is worked out from what actually happened.</dd></div>
+        <div><dt>Learns your taste</dt><dd>Rate a lead and the next search and ranking adjust.</dd></div>
+        <div><dt>Spending has a ceiling</dt><dd>See the cost of each run and set a daily budget.</dd></div>
+        <div><dt>Runs while you sleep</dt><dd>Turn any saved search daily and get a Discord or Slack digest.</dd></div>
+        <div><dt>Your data stays yours</dt><dd>One SQLite file, CSV export, and nothing posted on your behalf.</dd></div>
+      </dl>
+    </section>
+
+    <section class="end wrap">
+      <h2>Go find the post before the crowd does.</h2>
+      <a class="btn solid big" href="/app">Open Grok Scout</a>
+    </section>
+  </main>
+  <footer class="wrap">Built by <a href="https://tanishhq.tech" target="_blank" rel="noreferrer">Tanishiq Jaiswal</a>. Independent project, not affiliated with xAI or X.</footer>
+  <script src="/landing.js" type="module"></script>
+</body>
+</html>
