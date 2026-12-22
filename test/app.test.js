@@ -36,6 +36,14 @@ test("ranks matches and ignores unrelated or old posts", () => {
   assert.equal(rankPost(post("Acme | Full-stack intern | Remote, come and build with us", 40 * DAY), opts), null);
 });
 
+test("skips closed posts, honours refusals and cleans names", () => {
+  const opts = { query: "react intern", days: 30 };
+  assert.equal(rankPost(post("APPLICATIONS CLOSED | React intern wanted for our small team"), opts), null);
+  const no = rankPost(post("Acme ( https://acme.dev ) | React developer. No interns please, thank you"), opts);
+  assert.equal(no.name, "Acme");
+  assert.match(no.whyFit, /no early-career/);
+});
+
 test("matches whole words and never invents skills", () => {
   assert.ok(!terms("go").includes("golang"));
   assert.equal(rankPost(post("Acme is a great company with a good culture and people"), { query: "go", days: 30 }), null);
