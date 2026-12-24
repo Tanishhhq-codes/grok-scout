@@ -1,7 +1,7 @@
 {
   "name": "grok-scout",
   "version": "3.0.0",
-  "description": "Find founders hiring on X, verify the posts, and track replies to interviews",
+  "description": "Live startup and tech roles from the source, ranked for you and tracked to the offer",
   "type": "module",
   "scripts": { "start": "node local.js", "dev": "node --watch local.js", "test": "node --test" },
   "engines": { "node": ">=22.13" }
